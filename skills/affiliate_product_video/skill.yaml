@@ -1,0 +1,5 @@
+name: "affiliate_product_video"
+title: "Affiliate Product Video"
+description: "Create a short affiliate product video from product photos with spoken dialogue, a stated price and use cases, at the exact duration the user asked for."
+category: "Shopping"
+include_in_prompt: true
