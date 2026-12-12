@@ -1,0 +1,25 @@
+name: multi_segment_video_continuity
+title: Multi-segment Video Continuity
+description: Build a longer loopable video from short generated segments that keep the same scene by chaining each segment from the previous final frame and verifying seams and duration.
+category: Media
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - runtime-child:a52365eb-71df-5dc9-ad64-6cb0bdd4fb49
+  - runtime-child:95b50726-4b44-5fdf-9c27-5738a69c35c5
+  - runtime-child:e8d889cf-8444-550c-8013-e2268a480d86
+  - call_01a24897bee57755a8ff432c4c32a13f
+  - call_01a2489403d870978321d307f5e68148
+  - call_01a247165d6b724cb663109911e1cce7
+  - skill_search:multi segment video continuity looping returned only affiliate_product_video and unrelated skills
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In multi-segment video tasks during the window, no user correction for a changed place or jumpy transition after the first chained build, and each delivered joined file has a measured duration from ffprobe and seam-frame checks recorded before delivery.
+    window_days: 30
+  needs_review: false
+  rationale: The conversation record shows the failure mechanism and the fix. Early Rain ASMR segments generated without last-frame chaining changed place, with the user reporting the next 10 seconds were different places and the assistant confirming a totally different cabin layout. The user then taught the exact method of downloading the final frame of the previous segment and using it as the reference for the next, after which the rebuilt 60-second and 70-second loopable videos verified seams and durations at 60.07s and 70.04s. Three terminal media.generate_video failures in this window are consistent with repeated regeneration attempts during this work. Skill search for multi segment video continuity and video generation seamless loop found no existing skill covering this method, only the unmanaged affiliate_product_video skill for a different single product task, so a new managed skill codifies the reusable method without duplicating or updating an unmanaged file. The skill requires chaining each segment from the previous final frame, regenerating mismatched segments, verifying seams and duration with ffprobe, and building a final transition back to the opening condition for looping.
+  review_after: 2027-01-07T10:55:54.070089+00:00
+  reviewed_at: 2026-12-08T10:55:54.070089+00:00
+  run_id: sirun_a40501fdee27476cb09c3e9861029490
