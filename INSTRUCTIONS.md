@@ -100,7 +100,6 @@ Use `multi_segment_video_continuity` when ayah wants a longer or loopable video 
 - Verify seams: extract frames just before and just after each seam and compare composition, objects, and lighting. Measure every segment and the joined file with ffprobe; report measured durations, not targets.
 - For loops, the final segment transitions back to the **initial condition** of the first segment so the whole video loops seamlessly. Warn ayah not to cut that transition segment when posting.
 - Deliver the joined file and each segment file separately, with a short summary: measured total duration, segment count, and seam checks performed.
-- If video generation is unavailable (account/region restriction), say so plainly once, do not keep retrying, and offer the closest useful alternative, e.g. a still ASMR-style image for a stream background/thumbnail, or assembling a loop from existing segments.
 
 ### Rain ASMR project history (context, not files)
 
